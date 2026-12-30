@@ -8,7 +8,7 @@ precision highp float;
 #undef texture2D
 #define texture2D(a,b) textureLod(a,b,0.)
 varying vec3 vD; uniform sampler2D uNoise; uniform float uTime,uStorm,uFlash; uniform vec3 uSunD;
-void main(){ vec3 d=normalize(vD); float el=asin(clamp(d.y,-1.,1.)), az=atan(d.z,d.x); vec2 sh=normalize(uSunD.xz); float fs=dot(normalize(d.xz+1e-5),sh); float sa=max(dot(d,uSunD),0.);
+void main(){ vec3 d=normalize(vD); float el=asin(clamp(d.y,-1.,1.)), az=atan(d.z,d.x); vec2 sh=normalize(uSunD.xz); float fs=clamp(dot(normalize(d.xz+1e-5),sh),-.9999,1.); float sa=max(dot(d,uSunD),0.);
  // we stand in the eye: a wall of cloud all round, torn open where the sun comes in
  float t=uTime*.003; vec2 q=vec2(az/6.2832*2.,el*.40);
  float n1=texture2D(uNoise,q+vec2(t,.1)).r, n2=texture2D(uNoise,q*vec2(3.,2.8)+vec2(t*1.7,-t*.4)).r, n3=texture2D(uNoise,q*vec2(9.,8.5)+vec2(t*3.,0.)).g; float n=n1*.50+n2*.32+n3*.18;
